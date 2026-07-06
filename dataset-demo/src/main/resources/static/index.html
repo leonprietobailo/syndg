@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dataset Demo Readonly</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js?v=20260620-2338"></script>
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Validation Healing Platform</p>
+        <h1>Dataset Demo Readonly</h1>
+    </div>
+    <div id="serviceStatus" class="status-pill status-neutral">Inicializando</div>
+</header>
+
+<main class="layout">
+    <section class="control-band" aria-labelledby="demoTitle">
+        <div>
+            <h2 id="demoTitle">Demo</h2>
+            <p id="demoMessage" class="muted">Cargando dataset.</p>
+        </div>
+        <form id="databaseForm" class="toolbar-form">
+            <label class="field database-field">
+                <span>Base de datos</span>
+                <select id="databaseSelect"></select>
+            </label>
+        </form>
+    </section>
+
+    <section class="metric-grid" aria-label="Resumen de dataset">
+        <article class="metric-card">
+            <span class="metric-label">Base</span>
+            <strong id="databaseName">-</strong>
+        </article>
+        <article class="metric-card accent-error">
+            <span class="metric-label">Errores actuales</span>
+            <strong id="totalViolations">-</strong>
+        </article>
+        <article class="metric-card accent-warning">
+            <span class="metric-label">Bloqueantes</span>
+            <strong id="blockingViolations">-</strong>
+        </article>
+        <article class="metric-card">
+            <span class="metric-label">Fingerprint</span>
+            <strong id="fingerprint" class="fingerprint-value" title="-">-</strong>
+        </article>
+    </section>
+
+    <section class="panel" aria-labelledby="breakdownTitle">
+        <div class="panel-heading">
+            <h2 id="breakdownTitle">Distribucion</h2>
+            <span id="summaryGeneratedAt" class="muted small"></span>
+        </div>
+        <div class="breakdown-grid">
+            <div>
+                <h3>Por entidad</h3>
+                <div id="entityBreakdown" class="pill-list"></div>
+            </div>
+            <div>
+                <h3>Por tipo</h3>
+                <div id="kindBreakdown" class="pill-list"></div>
+            </div>
+            <div>
+                <h3>Por severidad</h3>
+                <div id="severityBreakdown" class="pill-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="logsTitle">
+        <div class="panel-heading">
+            <h2 id="logsTitle">Logs de operaciones</h2>
+            <span id="logCount" class="muted small">0 operaciones</span>
+        </div>
+        <div class="table-wrap operation-log-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Iter.</th>
+                    <th>Operacion</th>
+                    <th>Entidad</th>
+                    <th>ID</th>
+                    <th>Estado</th>
+                    <th>Cambio</th>
+                    <th>Motivo</th>
+                    <th>Error</th>
+                </tr>
+                </thead>
+                <tbody id="operationLogBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="errorsTitle">
+        <div class="panel-heading">
+            <h2 id="errorsTitle">Errores actuales</h2>
+            <span id="errorCount" class="muted small">0 errores</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Severidad</th>
+                    <th>Entidad</th>
+                    <th>ID</th>
+                    <th>Regla</th>
+                    <th>Campo</th>
+                    <th>Valor actual</th>
+                    <th>Mensaje</th>
+                    <th>Sugerencia</th>
+                </tr>
+                </thead>
+                <tbody id="errorsBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="datasetTitle">
+        <div class="panel-heading dataset-heading">
+            <div>
+                <h2 id="datasetTitle">Vista generica de tablas</h2>
+                <span id="recordCount" class="muted small">0 registros</span>
+            </div>
+            <form id="datasetForm" class="dataset-controls">
+                <label class="field compact-field">
+                    <span>Tabla</span>
+                    <select id="entitySelect"></select>
+                </label>
+                <label class="field compact-field">
+                    <span>Buscar</span>
+                    <input id="queryInput" type="search" placeholder="texto">
+                </label>
+                <label class="field limit-field">
+                    <span>Limite</span>
+                    <input id="limitInput" type="number" min="1" max="100" value="25">
+                </label>
+                <button class="secondary-button" type="submit">Actualizar</button>
+            </form>
+        </div>
+        <div class="table-wrap">
+            <table id="recordsTable">
+                <thead id="recordsHead"></thead>
+                <tbody id="recordsBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

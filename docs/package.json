@@ -1,0 +1,17 @@
+{
+  "name": "docs",
+  "version": "1.0.0",
+  "description": "LaTeX documentation build with inline Mermaid diagrams",
+  "scripts": {
+    "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error plantilla.tex",
+    "clean": "latexmk -c plantilla.tex",
+    "spell": "node scripts/spellcheck-latex.mjs plantilla.tex",
+    "spell:en": "LT_LANGUAGE=en-US node scripts/spellcheck-latex.mjs plantilla.tex"
+  },
+  "keywords": [],
+  "author": "",
+  "private": true,
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.15.0"
+  }
+}

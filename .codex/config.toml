@@ -1,0 +1,18 @@
+[mcp_servers.dataset_service]
+url = "http://localhost:8080/mcp"
+enabled_tools = [
+  "validation_run_all",
+  "validation_get_report",
+  "dataset_get_record",
+  "dataset_find_records",
+  "dataset_preview_operations",
+  "dataset_apply_operations",
+  "repair_get_session_log",
+]
+tool_timeout_sec = 60
+
+[mcp_servers.dataset_service.tools.dataset_find_records]
+approval_mode = "approve"
+
+[mcp_servers.dataset_service.tools.dataset_apply_operations]
+approval_mode = "approve"

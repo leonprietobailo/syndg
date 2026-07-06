@@ -1,0 +1,24 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: healing-orchestrator
+
+healing:
+  agent: codex
+  dataset-base-url: http://localhost:8080
+  max-iterations: 500
+  max-consecutive-agent-failures: 3
+  max-consecutive-no-progress-iterations: 10
+  codex-command: codex
+  codex-model: gpt-5.4-mini
+  codex-bypass-approvals-and-sandbox: true
+  working-directory: .
+  agent-timeout: 5m
+  agent-post-apply-grace-period: 10s
+  agent-max-raw-output-characters: 200000
+
+logging:
+  level:
+    com.leonprieto.unir.tfe.healing.orchestrator: DEBUG

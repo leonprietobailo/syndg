@@ -1,0 +1,10 @@
+4.1. Introducción, propósito y alcance
+4.2. Arquitectura funcional del proceso de validación y sanación
+4.3. Arquitectura de componentes y separación de responsabilidades
+4.4. Requisitos funcionales y no funcionales del sistema
+4.5. Flujo completo de ejecución
+4.6. Modelo de validación
+4.7. Modelo de reparación y mecanismos de control
+4.8. Escenario de evaluación y modelo de dominio
+4.9. Trazabilidad, auditoría y observabilidad
+4.10. Matriz de trazabilidad entre requisitos y componentes

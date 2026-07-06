@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dataset-service
+  datasource:
+    url: jdbc:h2:file:${DATASET_DB_PATH:./data/dataset};DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  ai:
+    mcp:
+      server:
+        annotation-scanner:
+          enabled: false
+        protocol: STREAMABLE
+        name: dataset-service
+        version: 0.1.0
+        type: SYNC
+        instructions: "Use scoped validation tools to validate and repair one work item at a time. Apply healing changes with dataset_apply_scoped_operations."
+        streamable-http:
+          mcp-endpoint: /mcp
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+dataset:
+  seed-invalid-demo-data: true
